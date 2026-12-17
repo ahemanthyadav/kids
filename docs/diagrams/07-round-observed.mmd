@@ -1,0 +1,20 @@
+sequenceDiagram
+  actor Child
+  actor Adult as Grown-up
+  participant App as Story Steps
+  participant Kit
+  participant Store as Storage
+  Child->>App: picks one of three stories
+  App->>Kit: Voice plays narration with pictures
+  App->>Child: five story-part icons appear
+  loop each part the child tells
+    Child->>App: speaks, taps the icon
+    App->>Kit: Recorder saves a clip
+    Kit->>Store: clip kept on the device
+  end
+  App->>Child: plays the retelling over the pictures
+  App->>Kit: report observation (parts tapped, speaking time)
+  Note over App,Kit: No judge. Nothing is marked right or wrong.
+  Adult->>Kit: later, listens in the grown-ups area
+  Adult->>Kit: ticks the parts that were told
+  Kit->>Kit: level moves slowly from the ticks

@@ -1,0 +1,39 @@
+flowchart LR
+  subgraph build["Build time, on the workstation: recommended"]
+    direction TB
+    b1["Draft and level stories"]
+    b2["Draft translations"]
+    b3["Generate narration"]
+    b4["Tag pictures, propose strokes"]
+    b5["Check content"]
+    hr{{"A person reviews everything<br/>before it ships"}}
+    b1 --> hr
+    b2 --> hr
+    b3 --> hr
+    b4 --> hr
+    b5 --> hr
+  end
+  packs[("Language packs")]
+  apps["Apps:<br/>must work fully<br/>without AI"]
+  subgraph ondev["On the device, small models: optional extras"]
+    direction TB
+    o1["Speech or silence detection<br/>Recorder, Talk Cards"]
+    o2["Handwriting recognition<br/>Trace and Write"]
+    o3["Drawing guesser<br/>What Else?"]
+    o4["On-device voice for generated sentences<br/>Listen and Colour, Listen and Find"]
+    o5["Closed-set speech check<br/>experiment, ages 6 and up"]
+    o1 ~~~ o2 ~~~ o3 ~~~ o4 ~~~ o5
+  end
+  subgraph never["Not to be built"]
+    direction TB
+    n1["Chatbot or companion"]:::no
+    n2["Stories generated live, unreviewed"]:::no
+    n3["Scoring speech or creativity"]:::no
+    n4["Camera-based sensing"]:::no
+    n5["Any cloud model at runtime"]:::no
+    n1 ~~~ n2 ~~~ n3 ~~~ n4 ~~~ n5
+  end
+  hr --> packs --> apps
+  ondev -. "enhances,<br/>never required" .-> apps
+  apps ~~~ never
+  classDef no fill:#fde8e8,stroke:#c0392b,color:#7b1d1d

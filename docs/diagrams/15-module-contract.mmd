@@ -1,0 +1,45 @@
+classDiagram
+  class AppModule {
+    +Descriptor descriptor
+    +Curriculum curriculum
+    +judge(level, item, answer) Result
+    +roundScreen(context)
+    +grownUpMaterial(level)
+  }
+  class Descriptor {
+    id
+    skill
+    ageRange
+    evidenceNote
+    needs: components
+    languages
+  }
+  class Curriculum {
+    levels
+    itemPools
+    fromContentFiles()
+  }
+  class Result {
+    outcome: catch, close or miss
+    error: number
+  }
+  class Observation {
+    whatWasDone
+    duration
+    grownUpTicks
+  }
+  class Kit {
+    +adaptive
+    +scheduler
+    +session
+    +progressLog
+    +voice
+    +recorder
+    +canvas
+    +motion
+  }
+  AppModule --> Descriptor
+  AppModule --> Curriculum
+  AppModule ..> Result : judged apps
+  AppModule ..> Observation : apps with no judge
+  AppModule --> Kit : uses, never the device directly

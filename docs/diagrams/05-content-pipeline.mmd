@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph src["Sources"]
+    sw["StoryWeaver<br/>CC BY 4.0 stories"]
+    own["Our own writing<br/>and pictures"]
+    rec["Human voice<br/>recordings"]
+  end
+  subgraph tools["Content tools on the workstation"]
+    imp["Import and convert"]
+    draft["Model drafts:<br/>levelling, translation,<br/>word entries"]
+    tts["Generated speech<br/>where no recording exists"]
+    tag["Tag pictures,<br/>draw stroke models"]
+    val["Validate:<br/>schema, completeness,<br/>licence and credits"]
+  end
+  rev{"Reviewed by an editor<br/>and a native speaker?"}
+  pack[("Language pack<br/>versioned")]
+  rejected["Back for correction"]
+  sw --> imp
+  own --> imp
+  rec --> val
+  imp --> draft --> rev
+  imp --> tag --> rev
+  draft --> tts --> rev
+  rev -- yes --> val --> pack
+  rev -- no --> rejected --> draft
+  pack --> webb["Web build"]
+  pack --> mobb["Mobile build"]

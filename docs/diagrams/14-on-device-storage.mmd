@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph webd["Web: inside the browser"]
+    wapp["App pages and code"]
+    sw["Service worker<br/>offline copy"]
+    ls[("localStorage<br/>profiles, settings")]
+    idb[("IndexedDB<br/>attempts, schedule,<br/>recordings, drawings, packs")]
+    wapp --> ls
+    wapp --> idb
+    sw --> wapp
+  end
+  subgraph mobd["Mobile: inside the installed app"]
+    mapp["App"]
+    ds[("DataStore<br/>profiles, settings")]
+    db[("Local database<br/>attempts, schedule")]
+    fs[("App files<br/>recordings, drawings, packs")]
+    mapp --> ds
+    mapp --> db
+    mapp --> fs
+  end
+  gate{{"Grown-ups gate"}}
+  gate -->|"view, delete,<br/>export one item on request"| idb
+  gate --> fs
+  out["Nothing is sent anywhere.<br/>No sync between devices."]:::no
+  webd -.-x out
+  mobd -.-x out
+  classDef no fill:#fde8e8,stroke:#c0392b,color:#7b1d1d

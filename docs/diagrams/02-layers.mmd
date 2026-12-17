@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph L4["App modules: one per skill, only the game itself"]
+    direction LR
+    a1["Lily Line"] ~~~ a2["Story Steps"] ~~~ a3["Stop and Go"] ~~~ a4["12 more"]
+  end
+  subgraph L3["Shell"]
+    direction LR
+    s1["Home and app picker"] ~~~ s2["Choose a child"] ~~~ s3["Grown-ups gate"] ~~~ s4["Stop-after-three nudge"]
+  end
+  subgraph L2["Kit: built twice, TypeScript for web and Kotlin for mobile"]
+    direction LR
+    k1["Learning engine"] ~~~ k2["Content and language"] ~~~ k3["Device services"] ~~~ k4["Interface components"] ~~~ k5["Storage"]
+  end
+  subgraph L1["Shared content: plain files, one copy for both stacks"]
+    direction LR
+    c1["Language packs"] ~~~ c2["Curriculum data"] ~~~ c3["Stories and media"] ~~~ c4["Test cases"]
+  end
+  L4 --> L3 --> L2 --> L1
+  L4 --> L2

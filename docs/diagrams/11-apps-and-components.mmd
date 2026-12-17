@@ -1,0 +1,21 @@
+flowchart TB
+  common["<b>Used by every app</b><br/>Session, Progress log, Sound, Localisation,<br/>common screens, Profiles, Grown-ups area"]
+  subgraph row1[" "]
+    direction LR
+    adaptive["<b>Adaptive</b><br/>1 Lily Line<br/>2 Shape Builder<br/>3 Pattern Maker<br/>4 Guess and See<br/>5 Path Planner<br/>7 Sound Safari<br/>12 Trace and Write<br/>13 Listen and Colour<br/>14 Stop and Go<br/>15 Listen and Find"]
+    voice["<b>Voice</b><br/>1 Lily Line<br/>3 Pattern Maker<br/>4 Guess and See<br/>6 Story Steps<br/>7 Sound Safari<br/>9 Word Garden<br/>12 Trace and Write<br/>13 Listen and Colour<br/>15 Listen and Find"]
+    canvas["<b>Canvas</b><br/>2 Shape Builder<br/>10 Story Maker<br/>11 What Else?<br/>12 Trace and Write<br/>13 Listen and Colour<br/>9 Word Garden (optional)"]
+    recorder["<b>Recorder</b><br/>6 Story Steps<br/>9 Word Garden<br/>10 Story Maker<br/>4 Guess and See (optional)<br/>11 What Else? (optional)"]
+  end
+  subgraph row2[" "]
+    direction LR
+    scheduler["<b>Scheduler</b><br/>7 Sound Safari<br/>9 Word Garden<br/>12 Trace and Write"]
+    stories["<b>Stories</b><br/>6 Story Steps<br/>10 Story Maker"]
+    script["<b>Script data</b><br/>7 Sound Safari<br/>12 Trace and Write"]
+    phrase["<b>Phrase builder</b><br/>13 Listen and Colour<br/>15 Listen and Find"]
+    motion["<b>Motion</b><br/>14 Stop and Go"]
+    own["<b>Inside the app only</b><br/>2 piece geometry<br/>4 simulations<br/>5 block editor"]
+  end
+  common ~~~ row1 ~~~ row2
+  style row1 fill:none,stroke:none
+  style row2 fill:none,stroke:none

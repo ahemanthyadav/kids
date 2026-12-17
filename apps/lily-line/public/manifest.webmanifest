@@ -1,0 +1,11 @@
+{
+  "name": "Lily Line",
+  "short_name": "Lily Line",
+  "description": "Help the frog find where each number lives on the line.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#d6f1ff",
+  "theme_color": "#5cc0e8",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

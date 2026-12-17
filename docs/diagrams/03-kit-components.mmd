@@ -1,0 +1,52 @@
+flowchart LR
+  subgraph engine["Learning engine"]
+    adaptive["Adaptive<br/>level, item choice, requeue"]
+    scheduler["Scheduler<br/>items due by day"]
+    session["Session<br/>round length, ending, pacing"]
+    progress["Progress log<br/>every attempt"]
+  end
+  subgraph lang["Content and language"]
+    loader["Content loader"]
+    l10n["Localisation<br/>phrases, numerals, right-to-left, fonts"]
+    voice["Voice<br/>family, shipped, device"]
+    phrase["Phrase builder<br/>spoken generated sentences"]
+  end
+  subgraph dev["Device services"]
+    sound["Sound"]
+    recorder["Recorder"]
+    canvas["Canvas<br/>strokes and fill"]
+    motion["Motion"]
+    perms["Permissions"]
+  end
+  subgraph ui["Interface components"]
+    screens["Common screens"]
+    feedback["Answer-showing feedback"]
+    grown["Grown-ups area"]
+    profiles["Profiles"]
+  end
+  subgraph store["Storage"]
+    settings[("Settings store")]
+    pstore[("Progress store")]
+    files[("File store")]
+  end
+  adaptive --> progress
+  scheduler --> progress
+  session --> adaptive
+  progress --> pstore
+  scheduler --> pstore
+  profiles --> settings
+  grown --> progress
+  grown --> profiles
+  grown --> recorder
+  recorder --> perms
+  motion --> perms
+  recorder --> files
+  canvas --> files
+  loader --> files
+  l10n --> loader
+  voice --> loader
+  voice --> recorder
+  phrase --> voice
+  phrase --> l10n
+  screens --> l10n
+  feedback --> sound

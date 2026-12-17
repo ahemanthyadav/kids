@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph D["By a person: Story Steps, Story Maker, Talk Cards, What Else?"]
+    d1["Grown-up ticks, or the child chooses"] --> d2["Level moves slowly, or not at all"]
+  end
+  subgraph C["By span, within a round: Listen and Find"]
+    c1["Instruction followed"] --> c2{"Two in a row?"}
+    c2 -- "two right" --> c3["One more step"]
+    c2 -- "two wrong" --> c4["One fewer step"]
+    c2 -- otherwise --> c5["Same length"]
+  end
+  subgraph B["By item, across days: Sound Safari, Word Garden, Trace and Write"]
+    b1["Item answered"] --> b2{"Right?"}
+    b2 -- yes --> b3["Next review further away:<br/>1, 3, 7, 21 days"]
+    b2 -- no --> b4["Back to a short interval"]
+    b3 --> b5["Kept, once right at 21 days"]
+  end
+  subgraph A["By level, after a round: most apps"]
+    a1["Round ends"] --> a2{"Share caught"}
+    a2 -- "80% or more" --> a3["Up one level"]
+    a2 -- "40% or less" --> a4["Down one level"]
+    a2 -- between --> a5["Stay"]
+  end

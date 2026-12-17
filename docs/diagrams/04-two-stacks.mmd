@@ -1,0 +1,31 @@
+flowchart LR
+  subgraph shared["content/ : shared, one copy"]
+    packs["Language packs"]
+    levels["Levels and curriculum"]
+    stories["Stories, art, audio"]
+    cases["Test cases"]
+  end
+  subgraph webstack["web/ : TypeScript"]
+    wkit["Kit"]
+    wapps["App modules"]
+    vite["Vite build"]
+    wtest["Vitest and Playwright"]
+  end
+  subgraph mobstack["mobile/ : Kotlin Multiplatform"]
+    mkit["Kit"]
+    mapps["App modules"]
+    gradle["Gradle build"]
+    mtest["kotlin.test"]
+  end
+  site["Static site<br/>installable, offline"]
+  apk["Android app"]
+  ipa["iOS app<br/>needs a Mac"]
+  shared --> wkit
+  shared --> mkit
+  cases --> wtest
+  cases --> mtest
+  wkit --> wapps --> vite --> site
+  mkit --> mapps --> gradle
+  gradle --> apk
+  gradle --> ipa
+  wapps -. "design proven with the kids,<br/>then ported" .-> mapps

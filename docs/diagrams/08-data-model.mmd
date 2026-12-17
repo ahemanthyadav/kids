@@ -1,0 +1,52 @@
+erDiagram
+  PROFILE ||--o{ ATTEMPT : makes
+  PROFILE ||--o{ LEVEL_STATE : has
+  PROFILE ||--o{ SCHEDULE_ENTRY : has
+  PROFILE ||--o{ RECORDING : owns
+  PROFILE ||--o{ ARTWORK : owns
+  PROFILE ||--o{ BOOK : owns
+  BOOK ||--o{ RECORDING : narrated_by
+  BOOK ||--o{ ARTWORK : illustrated_by
+  PROFILE {
+    string id
+    string avatar
+    string ageBand
+    string homeLanguage
+    string secondLanguage
+  }
+  ATTEMPT {
+    string app
+    string skill
+    string item
+    int level
+    string outcome
+    float error
+    string language
+    datetime time
+  }
+  LEVEL_STATE {
+    string app
+    int level
+    int roundsPlayed
+  }
+  SCHEDULE_ENTRY {
+    string app
+    string item
+    date due
+    float strength
+  }
+  RECORDING {
+    string app
+    string purpose
+    string file
+    datetime time
+  }
+  ARTWORK {
+    string app
+    string strokesOrPicture
+    datetime time
+  }
+  BOOK {
+    string cards
+    int scenes
+  }

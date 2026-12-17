@@ -1,0 +1,23 @@
+{
+  "name": "kids",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w lily-line",
+    "build": "npm run build -w lily-line",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "diagrams": "node tools/render-diagrams.mjs"
+  },
+  "devDependencies": {
+    "mermaid": "^12.3.0",
+    "puppeteer-core": "^25.18.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

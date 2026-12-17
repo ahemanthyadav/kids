@@ -1,0 +1,39 @@
+flowchart TB
+  s0["Step 0<br/>Content files, Content loader, Localisation,<br/>recorded Voice, Shell; Profiles, Grown-ups area<br/>and Progress log moved into the kit"]
+  s1["Step 1<br/>Recorder, File store, Permissions"]
+  s2["Step 2<br/>Motion"]
+  s3["Step 3<br/>Canvas"]
+  s4["Step 4<br/>Scheduler"]
+  s5["Step 5<br/>Stroke capture and comparison"]
+  s6["Phrase builder"]
+  lily(["Lily Line in a second language"])
+  ss(["Story Steps"])
+  sg(["Stop and Go"])
+  sm(["Story Maker"])
+  we(["What Else?"])
+  sb(["Shape Builder"])
+  lc(["Listen and Colour"])
+  lf(["Listen and Find"])
+  sf(["Sound Safari"])
+  wg(["Word Garden"])
+  tw(["Trace and Write"])
+  tc(["Talk Cards"])
+  rest(["Pattern Maker, Guess and See,<br/>Path Planner"])
+  s0 --> lily
+  s0 --> s1 --> ss
+  s0 --> tc
+  s0 --> rest
+  s0 --> s2 --> sg
+  s1 --> s3
+  s3 --> sm
+  s3 --> we
+  s3 --> sb
+  s3 --> s6 --> lc --> lf
+  s1 --> s4
+  s4 --> sf
+  s4 --> wg
+  s3 --> s5
+  s4 --> s5 --> tw
+  ss -. "shares engine" .-> sm
+  port["Each app is ported to mobile<br/>after two weeks of play on the web"]:::note
+  classDef note fill:#fff8e1,stroke:#b7791f,color:#5f370e

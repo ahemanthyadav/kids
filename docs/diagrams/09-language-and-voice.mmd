@@ -1,0 +1,16 @@
+flowchart TB
+  start(["App asks to say a prompt"]) --> lang{"Pack for the child's<br/>home language installed<br/>and complete for this app?"}
+  lang -- yes --> fam{"Family recording<br/>for this prompt?"}
+  lang -- no --> eng["Fall back to English pack"] --> fam
+  fam -- yes --> playfam["Play the family's recording"]
+  fam -- no --> ship{"Shipped recording<br/>in the pack?"}
+  ship -- yes --> playship["Play the shipped recording"]
+  ship -- no --> gen{"Generated sentence?<br/>(Listen and Colour,<br/>Listen and Find)"}
+  gen -- yes --> build["Phrase builder joins recorded parts<br/>by the language's sentence pattern"]
+  gen -- no --> tts{"Device voice has<br/>this language?"}
+  build --> done(["Spoken"])
+  tts -- yes --> playtts["Speak with the device voice"]
+  tts -- no --> show["Show the picture or symbol only,<br/>and log the missing prompt"]
+  playfam --> done
+  playship --> done
+  playtts --> done

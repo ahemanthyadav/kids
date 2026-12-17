@@ -1,0 +1,26 @@
+flowchart TB
+  child(["Child, 3 to 10"])
+  adult(["Grown-up"])
+  subgraph device["The family's device: nothing leaves it"]
+    web["Web app<br/>any browser"]
+    mobile["Mobile app<br/>Android and iOS"]
+    data[("Profiles, progress,<br/>recordings, drawings")]
+  end
+  subgraph workstation["Workstation: build time only"]
+    tools["Content tools<br/>Python"]
+    review(["Editors and<br/>native-speaker reviewers"])
+    packs[("Content:<br/>language packs, levels,<br/>stories, audio, art")]
+  end
+  sources["Open sources<br/>StoryWeaver stories,<br/>open speech models"]
+  child -->|plays| web
+  child -->|plays| mobile
+  adult -->|plays along,<br/>reviews, records prompts| web
+  adult --> mobile
+  web <--> data
+  mobile <--> data
+  sources --> tools --> review --> packs
+  packs -->|built into| web
+  packs -->|built into| mobile
+  none["No server, no accounts,<br/>no analytics, no adverts"]:::no
+  device -.-x none
+  classDef no fill:#fde8e8,stroke:#c0392b,color:#7b1d1d

@@ -1,0 +1,20 @@
+sequenceDiagram
+  actor Child
+  participant App as App module
+  participant Kit
+  participant Store as Storage
+  Kit->>Store: read level and history
+  Kit->>Kit: Adaptive picks level and items
+  loop each item
+    Kit->>App: present item
+    App->>Kit: Voice says the prompt
+    Child->>App: answers
+    App->>App: Judge gives outcome and error
+    App->>Kit: report attempt
+    Kit->>Store: Progress log saves it
+    Kit->>Kit: missed item may come back later
+    App->>Child: shows where the right answer was
+  end
+  Kit->>Kit: next level, update Scheduler
+  Kit->>Child: round end, grown-up question
+  Kit->>Child: after three rounds, suggest stopping
