@@ -1,0 +1,35 @@
+<h1 id="claudemd">CLAUDE.md</h1>
+<p>This file provides guidance to Claude Code when working with this repository.</p>
+<h2 id="what-this-is">What this is</h2>
+<p>kids: Research-based learning apps for ages 3-10, web-first.
+First app: Lily Line (number line) — playable, no git yet for other apps.</p>
+<h2 id="commands">Commands</h2>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Type-check + test + build</span>
+npm<span class="w"> </span>run<span class="w"> </span>check<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build
+
+<span class="c1"># Dev server</span>
+npm<span class="w"> </span>run<span class="w"> </span>dev
+
+<span class="c1"># Play at phone size in browser</span>
+</code></pre></div>
+
+<h2 id="architecture">Architecture</h2>
+<ul>
+<li><strong>apps/lily-line/</strong> — Number line app (playable)</li>
+<li><code>src/levels.ts</code> — Pure data/functions for levels (unit tested)</li>
+<li><code>packages/kit/</code> — Shared: Session, Progress, Localisation, common screens</li>
+<li><strong>Design rules</strong> (docs/master-plan.md §3.1):</li>
+<li>One skill per app</li>
+<li>Feedback shows the answer</li>
+<li>No extrinsic rewards (no coins, streaks, shops, leaderboards)</li>
+<li>No adverts, no accounts, no analytics, no network calls at runtime</li>
+<li>Original work only (no recreations)</li>
+<li>Children's data stays on device (localStorage only)</li>
+</ul>
+<h2 id="rules">Rules</h2>
+<ol>
+<li><strong>No personal data</strong> — No names, birthdays, photos; voice/drawings on device only</li>
+<li><strong>Learning content = pure data + functions</strong> — Unit tested in <code>apps/lily-line/src/levels.test.ts</code></li>
+<li><strong>Shared behaviour in <code>packages/kit</code></strong></li>
+<li><strong>Before finishing</strong>: <code>npm run check &amp;&amp; npm test &amp;&amp; npm run build</code>, then play at phone size</li>
+</ol>
